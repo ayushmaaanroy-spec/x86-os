@@ -1,0 +1,19 @@
+#ifndef KERNEL_STRING_H
+#define KERNEL_STRING_H
+
+#include "types.h"
+
+/* GCC lowers struct assignments, array initialisers and some loops into calls
+ * to memcpy/memset even under -ffreestanding, so these are not optional: the
+ * link fails without them. There is no libc to provide them. */
+
+void  *memset(void *dst, int value, size_t n);
+void  *memcpy(void *dst, const void *src, size_t n);
+void  *memmove(void *dst, const void *src, size_t n);
+int    memcmp(const void *a, const void *b, size_t n);
+
+size_t strlen(const char *s);
+int    strcmp(const char *a, const char *b);
+int    strncmp(const char *a, const char *b, size_t n);
+
+#endif /* KERNEL_STRING_H */

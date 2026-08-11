@@ -1,0 +1,8 @@
+# Keep LF everywhere. The Makefile and the shell bits in it are run from WSL,
+# and CRLF breaks them in ways that are annoying to work out.
+* text=auto eol=lf
+
+*.png binary
+*.img binary
+*.bin binary
+*.efi binary
